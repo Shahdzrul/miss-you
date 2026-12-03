@@ -1,45 +1,268 @@
+
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>A Little Message For You ❤️</title>
+<title>Something From My Heart ❤️</title>
 
 <style>
-
 * {
-
     margin: 0;
-
     padding: 0;
-
     box-sizing: border-box;
-
 }
 
 body {
-
-    font-family: 'Georgia', serif;
-
-    background: linear-gradient(135deg, #ffe0e9, #ffc2d1, #fff0f5);
-
     min-height: 100vh;
-
     display: flex;
-
     justify-content: center;
-
     align-items: center;
-
     overflow: hidden;
-
-    color: #713b50;
-
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,#ffe3ec,#ffc4d6,#fff0f5);
+    color: #754052;
 }
 
-.heart 
+.container {
+    width: 90%;
+    max-width: 430px;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(255,255,255,.8);
+    box-shadow: 0 10px 40px rgba(150,50,90,.15);
+    z-index: 2;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {opacity:0; transform:translateY(25px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+h1 {
+    color: #cc557b;
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.emoji {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: #e96b91;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 7px;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #d94c78;
+}
+
+.secondary {
+    background: white;
+    color: #d94c78;
+    border: 1px solid #e96b91;
+}
+
+.hidden {
+    display: none;
+}
+
+.small {
+    font-size: 12px;
+    opacity: .7;
+    margin-top: 20px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: float 7s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes float {
+    0% {transform:translateY(0) rotate(0);opacity:0;}
+    20% {opacity:.8;}
+    100% {transform:translateY(-110vh) rotate(360deg);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- FIRST PAGE -->
+    <section id="first">
+        <div class="emoji">💌</div>
+        <h1>Hey, You...</h1>
+        <p>
+            I have something I've been wanting to tell you.
+            <br><br>
+            It's nothing complicated, just something
+            that's been sitting in my heart for a while.
+        </p>
+        <button onclick="showSection('second')">
+            Open This Message ❤️
+        </button>
+    </section>
+
+    <!-- SECOND PAGE -->
+    <section id="second" class="hidden">
+        <div class="emoji">🌷</div>
+        <h1>Where Do I Begin?</h1>
+        <p>
+            Honestly, I don't really know how to put
+            my feelings into words.
+            <br><br>
+            But somehow, talking to you makes my days
+            better. Your smile, your little moments,
+            and even the simplest conversations
+            mean more to me than you probably realize.
+            <br><br>
+            I find myself smiling whenever I think about you.
+        </p>
+        <button onclick="showSection('third')">
+            There's More... 💗
+        </button>
+    </section>
+
+    <!-- THIRD PAGE -->
+    <section id="third" class="hidden">
+        <div class="emoji">🥺❤️</div>
+        <h1>So, Here's The Truth...</h1>
+        <p>
+            I didn't plan on falling for you.
+            It just happened, little by little.
+            <br><br>
+            And the more I get to know you,
+            the more I realize how special you are to me.
+            <br><br>
+            <strong>
+                I like you. More than just a little.
+                And I think I'm falling in love with you.
+            </strong>
+        </p>
+        <button onclick="showSection('fourth')">
+            One Last Question 💕
+        </button>
+    </section>
+
+    <!-- FOURTH PAGE -->
+    <section id="fourth" class="hidden">
+        <div class="emoji">💖</div>
+        <h1>Can I Ask You Something?</h1>
+        <p>
+            I don't expect everything to be perfect.
+            I just want the chance to get closer to you,
+            make memories together, and hopefully
+            become someone who makes you happy.
+            <br><br>
+            <strong>
+                Would you give me a chance to be
+                someone special in your life?
+            </strong>
+        </p>
+
+        <button onclick="sayYes()">YES, I WOULD! ❤️</button>
+        <button class="secondary" onclick="showSection('fifth')">
+            I NEED TIME 🥺
+        </button>
+    </section>
+
+    <!-- YES PAGE -->
+    <section id="yes" class="hidden">
+        <div class="emoji">😭💗</div>
+        <h1>You Have No Idea...</h1>
+        <p>
+            How happy this makes me.
+            <br><br>
+            Thank you for giving me a chance.
+            I promise to appreciate you, respect you,
+            and never take your presence for granted.
+            <br><br>
+            Let's see where this little story takes us.
+            One beautiful moment at a time. ❤️
+        </p>
+        <p class="small">Made with all my heart, just for you.</p>
+    </section>
+
+    <!-- TIME PAGE -->
+    <section id="fifth" class="hidden">
+        <div class="emoji">🌸</div>
+        <h1>That's Completely Okay</h1>
+        <p>
+            I understand. Feelings take time,
+            and I don't want you to feel pressured.
+            <br><br>
+            Take all the time you need.
+            Whatever your answer may be,
+            I'll respect it.
+            <br><br>
+            I'm just glad I finally found the courage
+            to tell you how I feel. ❤️
+        </p>
+        <p class="small">Some feelings are worth expressing.</p>
+    </section>
+
+</div>
+
+<script>
+
+function showSection(id) {
+    document.querySelectorAll('.container section')
+    .forEach(section => section.classList.add('hidden'));
+
+    document.getElementById(id).classList.remove('hidden');
+}
+
+function sayYes() {
+    showSection('yes');
+
+    for (let i = 0; i < 50; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = ['❤️','💕','💗','💖','♡']
+    [Math.floor(Math.random() * 5)];
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+
+// Background floating hearts
+setInterval(createHeart, 900);
+
+</script>
+
+</body>
+</html>
